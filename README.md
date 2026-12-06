@@ -1,6 +1,7 @@
 > **中文版**：本仓库的 [Releases](https://github.com/FZF525/GoldMiner-Rebirth/releases/tag/v1.0-cn) 提供 Windows 中文版下载（解压即玩）。
 > 与原版相比增加了中文界面、材料货币、重做的商店与关卡、难度选择和自动存档。
-> 汉化部分已向上游提交 PR（[#8](https://github.com/zzxzzk115/GoldMiner-Rebirth/pull/8) / [#9](https://github.com/zzxzzk115/GoldMiner-Rebirth/pull/9)）。
+> **中文化部分已合并进上游主分支**（[PR #9](https://github.com/zzxzzk115/GoldMiner-Rebirth/pull/9) 已 merged），上游现已自带中文；
+> 本仓库在此基础上额外提供了玩法扩展版。
 > 非官方粉丝重制，基于 MIT 许可，仅供学习交流。
 
 ---
