@@ -1,3 +1,10 @@
+> **中文版**：本仓库的 [Releases](https://github.com/FZF525/GoldMiner-Rebirth/releases/tag/v1.0-cn) 提供 Windows 中文版下载（解压即玩）。
+> 与原版相比增加了中文界面、材料货币、重做的商店与关卡、难度选择和自动存档。
+> 汉化部分已向上游提交 PR（[#8](https://github.com/zzxzzk115/GoldMiner-Rebirth/pull/8) / [#9](https://github.com/zzxzzk115/GoldMiner-Rebirth/pull/9)）。
+> 非官方粉丝重制，基于 MIT 许可，仅供学习交流。
+
+---
+
 # GoldMiner-Rebirth
 
 The classic game remake. Build for GameShell, Trimui (Smart Pro and Brick) and other LOVE2D compatible gaming handheld devices. Made with [LÖVE](https://love2d.org/)(11.1).
