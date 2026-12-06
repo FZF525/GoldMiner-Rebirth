@@ -1,89 +1,84 @@
 propsConfig = {
-    ['Dynamite'] = {
-        ['description'] = 'After you grabed onto something with your\nclaw, press UP to throw a piece of dynamite\nat it and blow it up.',
-        effect = function(player) player:addDynamite() end,
-        getPrice = function(level) return math.random(300) + 1 + level * 2 end,
-        ['uiPos'] = {
-            [1] = {
-                ['x'] = 195,
-                ['y'] = 22
-            },
-            [2] = {
-                ['x'] = 200,
-                ['y'] = 22
-            },
-            [3] = {
-                ['x'] = 205,
-                ['y'] = 22
-            },
-            [4] = {
-                ['x'] = 210,
-                ['y'] = 22
-            },
-            [5] = {
-                ['x'] = 215,
-                ['y'] = 22
-            },
-            [6] = {
-                ['x'] = 220,
-                ['y'] = 22
-            },
-            [7] = {
-                ['x'] = 195,
-                ['y'] = 12
-            },
-            [8] = {
-                ['x'] = 200,
-                ['y'] = 12
-            },
-            [9] = {
-                ['x'] = 205,
-                ['y'] = 12
-            },
-            [10] = {
-                ['x'] = 210,
-                ['y'] = 12
-            },
-            [11] = {
-                ['x'] = 215,
-                ['y'] = 12
-            },
-            [12] = {
-                ['x'] = 220,
-                ['y'] = 12
-            },
-        },
-        --['type'] = 'Usable',
-        --['effectType'] = 'RangeDestroy'
-    },
-    ['StrengthDrink'] = {
-        ['description'] = 'Strength drink. The Miner will reel up objects\na little faster on the next level.\nThe drink only lasts for one level.',
-        effect = function(player) player.hasStrengthDrink = true end,
-        getPrice = function(level) return math.random(300) + 100 end,
-        --['type'] = 'OnlyNextLevelEffect',
-        --['effectType'] = 'StrengthenMiner'
+    -- ===== 用钱买的 =====
+    ['FlipLoss'] = {
+        ['descKey'] = 'desc_FlipLoss',
+        effect = function(player) player.hasFlipLoss = true end,
+        getPrice = function(level) return math.random(60) + 30 + level * 3 end,
     },
     ['LuckyClover'] = {
-        ['description'] = 'Lucky Clover. This will increase the chances\nof getting something good out of the\ngrab bags onthe next level.\nThis is only good for one level.',
+        ['descKey'] = 'desc_LuckyClover',
         effect = function(player) player.hasLuckyClover = true end,
         getPrice = function(level) return math.random(level * 50) + 1 + level * 2 end,
-        --['type'] = 'OnlyNextLevelEffect',
-        --['effectType'] = 'QuestionBagMoreWorth'
     },
-    ['RockCollectorsBook'] = {
-        ['description'] = 'Rock Collectors book. Rocks will be worth\nthree times as much money on the next level.\nThis is only good for one level.',
-        effect = function(player) player.hasRockCollectorsBook = true end,
-        getPrice = function(level) return math.random(150) + 1 end,
-        --['type'] = 'OnlyNextLevelEffect',
-        --['effectType'] = 'RockWorth*3'
+    ['Midas'] = {
+        ['descKey'] = 'desc_Midas',
+        effect = function(player) player.hasMidas = true end,
+        getPrice = function(level) return math.random(80) + 60 + level * 5 end,
+    },
+    ['Dynamite'] = {
+        ['descKey'] = 'desc_Dynamite',
+        effect = function(player) player:addDynamite() end,
+        getPrice = function(level) return math.random(300) + 1 + level * 2 end,
+        -- HUD 上炸药数量图标的位置（最多 12 个）
+        ['uiPos'] = {
+            { x = 195, y = 22 }, { x = 200, y = 22 }, { x = 205, y = 22 },
+            { x = 210, y = 22 }, { x = 215, y = 22 }, { x = 220, y = 22 },
+            { x = 195, y = 12 }, { x = 200, y = 12 }, { x = 205, y = 12 },
+            { x = 210, y = 12 }, { x = 215, y = 12 }, { x = 220, y = 12 },
+        },
+    },
+    ['Clock'] = {
+        ['descKey'] = 'desc_Clock',
+        effect = function(player) player.extraTime = 10 end,
+        getPrice = function(level) return math.random(120) + 60 + level * 8 end,
+    },
+    ['StableDynamite'] = {
+        ['descKey'] = 'desc_StableDynamite',
+        effect = function(player) player.hasStableDynamite = true end,
+        getPrice = function(level) return math.random(100) + 150 + level * 8 end,
+    },
+    ['CrystalBone'] = {
+        ['descKey'] = 'desc_CrystalBone',
+        effect = function(player) player.hasCrystalBone = true end,
+        getPrice = function(level) return math.random(200) + 650 + level * 20 end,
     },
     ['GemPolish'] = {
-        ['description'] = 'Gem Polish. During the next level gems and\ndiamonds will be worth more money.\nOnly good for one level.',
+        ['descKey'] = 'desc_GemPolish',
         effect = function(player) player.hasGemPolish = true end,
         getPrice = function(level) return math.random(level * 100) + 201 end,
-        --['type'] = 'OnlyNextLevelEffect',
-        --['effectType'] = 'GemWorth*1.5'
+    },
+    ['Scanner'] = {
+        ['descKey'] = 'desc_Scanner',
+        effect = function(player) player.hasScanner = true end,
+        getPrice = function(level) return math.random(200) + 500 + level * 10 end,
+    },
+
+    -- ===== 用材料换的 =====
+    ['DynamiteCoal'] = {
+        ['descKey'] = 'desc_DynamiteCoal',
+        effect = function(player) player:addDynamite() end,
+        ['cost'] = { kind = 'coal', amount = 2 },
+    },
+    ['HookUpgrade'] = {
+        ['descKey'] = 'desc_HookUpgrade',
+        effect = function(player) player:upgradeHook() end,
+        ['cost'] = { kind = 'iron', amount = 1 },
+    },
+    ['Discount'] = {
+        ['descKey'] = 'desc_Discount',
+        effect = function(player) player.hasDiscount = true end,
+        ['cost'] = { kind = 'copper', amount = 1 },
+    },
+
+    -- 第 5 格固定服务（不在 props 池里，不会随机上架）
+    ['Reroll'] = {
+        ['descKey'] = 'desc_Reroll',
+        effect = function(player) end,
+        getPrice = function(level) return 200 end,
     },
 }
 
-props = { 'Dynamite', 'StrengthDrink', 'LuckyClover', 'RockCollectorsBook', 'GemPolish' }
+props = {
+    'FlipLoss', 'LuckyClover', 'Midas', 'Dynamite', 'Clock', 'StableDynamite',
+    'DynamiteCoal', 'HookUpgrade', 'Discount', 'GemPolish', 'CrystalBone', 'Scanner',
+}

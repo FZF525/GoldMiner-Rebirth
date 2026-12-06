@@ -2,49 +2,49 @@ entityConfig = {
     ['MiniGold'] = {
         ['type'] = 'Basic',
         ['mass'] = 2,
-        ['bonus'] = 50,
+        ['bonus'] = 40,
         ['bonusType'] = 'Normal'
     },
     ['NormalGold'] = {
         ['type'] = 'Basic',
         ['mass'] = 3.5,
-        ['bonus'] = 100,
+        ['bonus'] = 240,
         ['bonusType'] = 'Normal'
     },
     ['NormalGoldPlus'] = {
         ['type'] = 'Basic',
         ['mass'] = 5,
-        ['bonus'] = 250,
+        ['bonus'] = 420,
         ['bonusType'] = 'Normal'
     },
     ['BigGold'] = {
         ['type'] = 'Basic',
         ['mass'] = 7,
-        ['bonus'] = 500,
+        ['bonus'] = 640,
         ['bonusType'] = 'High'
     },
     ['MiniRock'] = {
         ['type'] = 'Basic',
         ['mass'] = 5.5,
-        ['bonus'] = 11,
+        ['bonus'] = 12,
         ['bonusType'] = 'Low'
     },
     ['NormalRock'] = {
         ['type'] = 'Basic',
         ['mass'] = 7,
-        ['bonus'] = 20,
+        ['bonus'] = 32,
         ['bonusType'] = 'Low'
     },
     ['BigRock'] = {
         ['type'] = 'Basic',
         ['mass'] = 10,
-        ['bonus'] = 100,
+        ['bonus'] = 55,
         ['bonusType'] = 'Low'
     },
     ['Diamond'] = {
         ['type'] = 'Basic',
         ['mass'] = 1.5,
-        ['bonus'] = 600,
+        ['bonus'] = 777,
         ['bonusType'] = 'High'
     },
     ['QuestionBag'] = {
@@ -54,6 +54,8 @@ entityConfig = {
         ['bonusBase'] = 50,
         ['randomBonusRatioMin'] = 1,
         ['randomBonusRatioMax'] = 16,
+        ['bonusMin'] = 55,
+        ['bonusMax'] = 888,
         ['extraEffectChances'] = 0.2,
         extraEffect = function() 
             if math.random(100) <= 20 then
@@ -81,7 +83,7 @@ entityConfig = {
     ['MoleWithDiamond'] = {
         ['type'] = 'MoveAround',
         ['mass'] = 1.5,
-        ['bonus'] = 602,
+        ['bonus'] = 779,
         ['speed'] = 1,
         ['width'] = MOLE_WIDTH,
         ['height'] = MOLE_HEIGHT,
@@ -95,13 +97,13 @@ entityConfig = {
     ['Skull'] = {
         ['type'] = 'Basic',
         ['mass'] = 2,
-        ['bonus'] = 20,
+        ['bonus'] = 11,
         ['bonusType'] = 'Low'
     },
     ['Bone'] = {
         ['type'] = 'Basic',
         ['mass'] = 3,
-        ['bonus'] = 7,
+        ['bonus'] = 6,
         ['bonusType'] = 'Low'
     },
     ['TNT'] = {
@@ -109,9 +111,71 @@ entityConfig = {
         ['destroyedType'] = 'TNT_Destroyed',
         ['isDestroyedTiny'] = true,
         ['mass'] = 1,
-        ['bonus'] = 2,
+        ['bonus'] = 3,
         ['bonusType'] = 'Low'
-    }
+    },
+    -- ===== 新增矿种 =====
+    ['IronOre'] = {
+        ['type'] = 'Basic',
+        ['mass'] = 4,
+        ['bonus'] = 18,
+        ['bonusType'] = 'Low',
+        ['material'] = 'iron'
+    },
+    ['Coal'] = {
+        ['type'] = 'Basic',
+        ['mass'] = 3,
+        ['bonus'] = 9,
+        ['bonusType'] = 'Low',
+        ['material'] = 'coal'
+    },
+    ['CopperOre'] = {
+        ['type'] = 'Basic',
+        ['mass'] = 5,
+        ['bonus'] = 22,
+        ['bonusType'] = 'Low',
+        ['material'] = 'copper'
+    },
+    ['IOU'] = {
+        ['type'] = 'Basic',
+        ['mass'] = 3,
+        ['bonus'] = -200,
+        ['bonusType'] = 'Low'
+    },
+    ['Shopkeeper'] = {
+        ['type'] = 'Basic',
+        ['mass'] = 2,
+        ['bonus'] = 250,
+        ['bonusType'] = 'High'
+    },
+    ['IronMole'] = {
+        ['type'] = 'MoveAround',
+        ['mass'] = 1.5,
+        ['bonus'] = 120,
+        ['speed'] = 1,
+        ['width'] = MOLE_WIDTH,
+        ['height'] = MOLE_HEIGHT,
+        ['moveRange'] = 135,
+        ['bonusType'] = 'Normal',
+        ['sheet'] = nil,
+        ['quads'] = nil,
+        ['idleAnimation'] = nil,
+        ['moveAnimation'] = nil,
+    },
+    ['CopperMole'] = {
+        ['type'] = 'MoveAround',
+        ['mass'] = 1.5,
+        ['bonus'] = 260,
+        ['speed'] = 1,
+        ['width'] = MOLE_WIDTH,
+        ['height'] = MOLE_HEIGHT,
+        ['moveRange'] = 135,
+        ['bonusType'] = 'Normal',
+        ['sheet'] = nil,
+        ['quads'] = nil,
+        ['idleAnimation'] = nil,
+        ['moveAnimation'] = nil,
+    },
 }
 
 Player = Class{}
@@ -119,8 +183,8 @@ Player = Class{}
 function Player:init()
     self.level = 1
     self.realLevelStr = 'L1_1'
-    self.goal = 375
-    self.goalAddOn = 275
+    self.goal = 435
+    self.goalAddOn = 319
     self.money = 0
     self.strength = 1
     self.currentBonus = 0
@@ -130,6 +194,15 @@ function Player:init()
     self.hasLuckyClover = false
     self.hasRockCollectorsBook = false
     self.hasGemPolish = false
+    self.hasStableDynamite = false
+    self.hasFlipLoss = false
+    self.hasMidas = false
+    self.hasDiscount = false
+    self.hasCrystalBone = false
+    self.hasScanner = false          -- 局内：新开一局才重置
+    self.materials = { iron = 0, copper = 0, coal = 0 }   -- 局内货币
+    self.hookLevel = 0               -- 局内：每局重新练
+    self.extraTime = 0
     self.pos = vector(165, 39)
     self.currentAnimation = playerIdleAnimation
     self.isUsingDynamite = false
@@ -138,7 +211,7 @@ end
 
 function Player:updateGoal()
     if self.level > 1 and self.level <= 9 then
-        self.goalAddOn = self.goalAddOn + 270
+        self.goalAddOn = self.goalAddOn + GOAL_STEP
     end
     self.goal = self.goal + self.goalAddOn
     return self.goal
@@ -184,11 +257,25 @@ function Player:addDynamite()
 end
 
 function Player:reset()
-    self.strength = 1
+    self.strength = 1 + (self.hookLevel or 0)
     self.hasStrengthDrink = false
     self.hasLuckyClover = false
     self.hasRockCollectorsBook = false
     self.hasGemPolish = false
+    self.hasStableDynamite = false
+    self.hasFlipLoss = false
+    self.hasMidas = false
+    self.extraTime = 0
+end
+
+function Player:upgradeHook()
+    if (self.hookLevel or 0) >= 1.0 then
+        -- Hook is maxed: surplus iron buys 10 extra seconds instead
+        self.extraTime = (self.extraTime or 0) + 10
+        return
+    end
+    self.hookLevel = math.min(1.0, (self.hookLevel or 0) + 0.1)
+    self.strength = 1 + self.hookLevel
 end
 
 function Player:update(dt)
@@ -307,6 +394,10 @@ function Hook:update(dt)
                     self.grabedEntity.extraEffectChances = nil
                     -- Add bonus
                     player.money = player.money + self.grabedEntity.bonus
+        local cfg = entityConfig[self.grabedEntity.type]
+        if cfg and cfg.material then
+            player.materials[cfg.material] = (player.materials[cfg.material] or 0) + 1
+        end
                     -- Play sound and set show bonus
                     sounds['Money']:play()
                     player.currentBonus = self.grabedEntity.bonus
@@ -447,15 +538,25 @@ function BasicMapObject:tryTakeEffect()
     end
     if player.hasLuckyClover and self.type == 'QuestionBag' then
         self.extraEffectChances = self.extraEffectChances * 2
+        self.bonus = self.bonus * 1.5
     end
-    if player.hasRockCollectorsBook and (self.type == 'MiniRock' or self.type == 'NormalRock' or self.type == 'BigRock') then
-            self.bonus = self.bonus * 3
+    if player.hasMidas and (self.type == 'MiniRock' or self.type == 'NormalRock' or self.type == 'BigRock') then
+        self.bonus = self.bonus * 10
+        self.mass = self.mass / 2      -- 点石成金：石头也变轻了
+    end
+
+    -- 水晶骨：骨头与头骨 ×90（6→540 / 11→990），把垃圾变成宝藏
+    if player.hasCrystalBone and (self.type == 'Bone' or self.type == 'Skull') then
+        self.bonus = self.bonus * 90
+    end
+    if player.hasFlipLoss and self.bonus < 0 then
+        self.bonus = -self.bonus
     end
     if player.hasGemPolish then
         if self.type == 'Diamond' then
-            self.bonus = self.bonus * 1.5
+            self.bonus = self.bonus * 2
         elseif self.type == 'MoleWithDiamond' then
-            self.bonus = (self.bonus - entityConfig['Mole'].bonus) * 1.5 + entityConfig['Mole'].bonus
+            self.bonus = (self.bonus - entityConfig['Mole'].bonus) * 2 + entityConfig['Mole'].bonus
         end
     end
 end
@@ -531,7 +632,11 @@ function RandomEffectMapObject:init(type, pos)
     self.type = type
     self.pos = vector(pos.x, pos.y)
     self.mass = math.random(entityConfig[self.type].randomMassMin, entityConfig[self.type].randomMassMax)
-    self.bonus = math.random(entityConfig[self.type].randomBonusRatioMin, entityConfig[self.type].randomBonusRatioMax) * entityConfig[self.type].bonusBase
+    if entityConfig[self.type].bonusMin then
+        self.bonus = math.random(entityConfig[self.type].bonusMin, entityConfig[self.type].bonusMax)
+    else
+        self.bonus = math.random(entityConfig[self.type].randomBonusRatioMin, entityConfig[self.type].randomBonusRatioMax) * entityConfig[self.type].bonusBase
+    end
     self.bonusType = 'Normal'
     self.isActive = true
     self.isGrabedByHook = false
@@ -678,7 +783,8 @@ function ExplosiveMapObject:update(dt)
         hook.collisionCircleRadius) then
             if hook.grabedEntity == nil and not hook.isBacking then
                 self:tryTakeEffect()
-                self.isExplode = true
+                -- 稳定炸药：本关内炸药桶不引爆，按普通物体被拉走
+                self.isExplode = not player.hasStableDynamite
                 self.isTinyObject = entityConfig[self.type].isDestroyedTiny
                 self.isGrabedByHook = true
                 hook.grabedEntity = self

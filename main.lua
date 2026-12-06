@@ -1,3 +1,4 @@
+require 'lang'
 Gamestate = require 'hump.gamestate'
 Class = require 'hump.class'
 vector = require 'hump.vector'
@@ -18,6 +19,7 @@ function love.load()
     local actualWidth = love.graphics.getWidth()
     local actualHeight = love.graphics.getHeight()
 
+
     -- Initialize our nearest-neighbor filter
     -- If actual size equals virtual size then skip.
     if VIRTUAL_WIDTH ~= actualWidth or VIRTUAL_HEIGHT ~= actualHeight then
@@ -29,9 +31,11 @@ function love.load()
     -- Initialize our virtual resolution
     -- If actual size equals virtual size then skip.
     push:setupScreen(VIRTUAL_WIDTH, VIRTUAL_HEIGHT, actualWidth, actualHeight, {
-        vsync = false,
-        fullscreen = true,
-        resizable = false
+        vsync = true,
+        fullscreen = false,
+        resizable = false,
+        pixelperfect = false,
+        stretched = false
     })
 
     -- Hide the mouse cursor
@@ -43,6 +47,12 @@ function love.load()
     uiFont = love.graphics.newFont('fonts/Kurland.ttf', 20)
     uiFontMini = love.graphics.newFont('fonts/Kurland.ttf', 10)
     gameFont = love.graphics.newFont('fonts/visitor1.ttf', 10)
+    -- 中文点阵字体：Ark Pixel 12px（SIL OFL 1.1）
+    -- HUD/商店用 12px 原尺寸；菜单与目标页在同一字体的基础上做 2 倍整数放大
+    zhFont = love.graphics.newFont('fonts/ark12.ttf', 12)
+    if zhFont.setFilter then zhFont:setFilter('nearest', 'nearest') end
+
+    zhFontBig = zhFont
     gameFontBig = love.graphics.newFont('fonts/Kurland.ttf', 16)
     love.graphics.setFont(infoFont)
 
@@ -91,6 +101,10 @@ function love.load()
         ['Bone'] = love.graphics.newImage('images/bone.png'),
         ['TNT'] = love.graphics.newImage('images/tnt.png'),
         ['TNT_Destroyed'] = love.graphics.newImage('images/tnt_destroyed.png'),
+        ['IronOre'] = love.graphics.newImage('images/iron_ore.png'),
+        ['Coal'] = love.graphics.newImage('images/coal.png'),
+        ['CopperOre'] = love.graphics.newImage('images/copper_ore.png'),
+        ['IOU'] = love.graphics.newImage('images/iou.png'),
         -- UI
         ['MenuArrow'] = love.graphics.newImage('images/menu_arrow.png'),
         ['Panel'] = love.graphics.newImage('images/panel.png'),
@@ -106,6 +120,17 @@ function love.load()
         ['LuckyClover'] = love.graphics.newImage('images/lucky_clover.png'),
         ['RockCollectorsBook'] = love.graphics.newImage('images/rock_collectors_book.png'),
         ['GemPolish'] = love.graphics.newImage('images/gem_polish.png'),
+        ['Clock'] = love.graphics.newImage('images/clock.png'),
+        ['StableDynamite'] = love.graphics.newImage('images/stable_dynamite.png'),
+        ['FlipLoss'] = love.graphics.newImage('images/flip_loss.png'),
+        ['Midas'] = love.graphics.newImage('images/midas.png'),
+        ['HookUpgrade'] = love.graphics.newImage('images/hook_upgrade.png'),
+        ['DynamiteCoal'] = love.graphics.newImage('images/dynamite_coal.png'),
+        ['Discount'] = love.graphics.newImage('images/discount.png'),
+        ['Scanner'] = love.graphics.newImage('images/scanner.png'),
+        ['Reroll'] = love.graphics.newImage('images/reroll.png'),
+        ['CrystalBone'] = love.graphics.newImage('images/crystal_bone.png'),
+        ['Shopkeeper'] = love.graphics.newImage('images/shopkeeper_item.png'),
     }
 
     -- Init player's sheet and animations.
@@ -190,6 +215,21 @@ function love.load()
     entityConfig['MoleWithDiamond'].quads = moleWithDiamondQuads
     entityConfig['MoleWithDiamond'].idleAnimation = moleWithDiamondIdleAnimation
     entityConfig['MoleWithDiamond'].moveAnimation = moleWithDiamondMoveAnimation
+
+    -- Iron / Copper moles reuse the mole strip with their own sheet + animation state
+    ironMoleSheet = love.graphics.newImage('images/iron_mole_sheet.png')
+    ironMoleQuads = generateQuads(ironMoleSheet, MOLE_WIDTH, MOLE_HEIGHT)
+    entityConfig['IronMole'].sheet = ironMoleSheet
+    entityConfig['IronMole'].quads = ironMoleQuads
+    entityConfig['IronMole'].idleAnimation = Animation { frames = {1}, interval = 1 }
+    entityConfig['IronMole'].moveAnimation = Animation { frames = {1,2,3,4,5,6,7}, interval = 0.15 }
+
+    copperMoleSheet = love.graphics.newImage('images/copper_mole_sheet.png')
+    copperMoleQuads = generateQuads(copperMoleSheet, MOLE_WIDTH, MOLE_HEIGHT)
+    entityConfig['CopperMole'].sheet = copperMoleSheet
+    entityConfig['CopperMole'].quads = copperMoleQuads
+    entityConfig['CopperMole'].idleAnimation = Animation { frames = {1}, interval = 1 }
+    entityConfig['CopperMole'].moveAnimation = Animation { frames = {1,2,3,4,5,6,7}, interval = 0.15 }
 
     -- Init FXs
     bigGoldFXSheet = love.graphics.newImage('images/gold_big_fx_sheet.png')
