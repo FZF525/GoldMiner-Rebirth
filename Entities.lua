@@ -201,6 +201,7 @@ function Player:init()
     self.hasMidas = false
     self.hasDiscount = false
     self.hasCrystalBone = false
+    self.freezeCharges = 0           -- 冷冻箱剩余次数（局内）
     self.hasScanner = false          -- 局内：新开一局才重置
     self.materials = { iron = 0, copper = 0, coal = 0 }   -- 局内货币
     self.hookLevel = 0               -- 局内：每局重新练
@@ -267,7 +268,8 @@ function Player:reset()
     self.hasStableDynamite = false
     self.hasFlipLoss = false
     self.hasMidas = false
-    self.hasCrystalBone = false     -- 水晶骨是单关道具，必须每关清掉
+    self.hasCrystalBone = false
+    self.freezeCharges = 0           -- 冷冻箱剩余次数（局内）     -- 水晶骨是单关道具，必须每关清掉
     self.extraTime = 0
 end
 
@@ -679,6 +681,25 @@ end
 
 function MoveAroundMapObject:update(dt)
     if not self.isActive then
+        return
+    end
+
+    -- 冷冻箱：被冻住时停止移动（仍可被钩中）
+    if self.frozenTimer and self.frozenTimer > 0 then
+        self.frozenTimer = self.frozenTimer - dt
+        self.currentAnimation = self.idleAnimation
+        self.collisionCircleCenterPos = self.pos
+        if checkCircleCollision(self.collisionCircleCenterPos,
+            hook.collisionCircleCenterPos,
+            self.collisionCircleRadius, hook.collisionCircleRadius) then
+            if hook.grabedEntity == nil and not hook.isBacking then
+                self:tryTakeEffect()
+                self.isGrabedByHook = true
+                hook.grabedEntity = self
+                sounds[self.bonusType]:play()
+                hook.currentAnimation = hookGrabNormalAnimation
+            end
+        end
         return
     end
 

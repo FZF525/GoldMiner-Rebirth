@@ -64,6 +64,11 @@ propsConfig = {
         effect = function(player) player:upgradeHook() end,
         ['cost'] = { kind = 'iron', amount = 1 },
     },
+    ['Freezer'] = {
+        ['description'] = L('desc_Freezer'),
+        effect = function(player) player.freezeCharges = (player.freezeCharges or 0) + 1 end,
+        ['cost'] = { kind = 'copper', amount = 1 },
+    },
     ['Discount'] = {
         ['descKey'] = 'desc_Discount',
         effect = function(player) player.hasDiscount = true end,
@@ -80,5 +85,5 @@ propsConfig = {
 
 props = {
     'FlipLoss', 'LuckyClover', 'Midas', 'Dynamite', 'Clock', 'StableDynamite',
-    'DynamiteCoal', 'HookUpgrade', 'Discount', 'GemPolish', 'CrystalBone', 'Scanner',
+    'DynamiteCoal', 'HookUpgrade', 'Freezer', 'Discount', 'GemPolish', 'CrystalBone', 'Scanner',
 }

@@ -130,6 +130,7 @@ function love.load()
         ['Scanner'] = love.graphics.newImage('images/scanner.png'),
         ['Reroll'] = love.graphics.newImage('images/reroll.png'),
         ['CrystalBone'] = love.graphics.newImage('images/crystal_bone.png'),
+        ['Freezer'] = love.graphics.newImage('images/freezer.png'),
         ['Shopkeeper'] = love.graphics.newImage('images/shopkeeper_item.png'),
     }
 

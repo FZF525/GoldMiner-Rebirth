@@ -505,10 +505,9 @@ function shop:rollSlots()
             cfg.priceKind = 'money'
             cfg.price = math.max(1, math.floor(cfg.getPrice(player.level) * (self.discount or 1)))
         end
-        if math.random(1, 3) >= 2 then
-            self.selectorInfo[#self.selectorInfo + 1] = prop
-            self.items[#self.items + 1] = prop
-        end
+        -- 12 件商品足够多，货架不再随机留空
+        self.selectorInfo[#self.selectorInfo + 1] = prop
+        self.items[#self.items + 1] = prop
     end
 
     -- 第 5 格：刷新
@@ -684,6 +683,17 @@ function game:keypressed(key)
             hook.isGrabing = true
             sounds['GrabStart']:play()
         end
+    elseif key == 'f' then
+        -- 冷冻箱：冻结场上所有会跑的物件
+        if (player.freezeCharges or 0) > 0 then
+            player.freezeCharges = player.freezeCharges - 1
+            for _, e in ipairs(self.entities) do
+                if entityConfig[e.type] and entityConfig[e.type].type == 'MoveAround' then
+                    e.frozenTimer = 6
+                end
+            end
+            sounds['High']:play()
+        end
     elseif key == 'up' or key == 'u' or key == 'i' then
         player:tryUseDynamite()
     elseif key == 'space' then
@@ -791,7 +801,9 @@ function game:draw()
         local hud2 = love.graphics.newText(zhFont, {
             COLOR_DEEP_ORANGE, L('iron'), COLOR_GREEN, ' ' .. tostring(player.materials.iron),
             COLOR_DEEP_ORANGE, ' ' .. L('copper'), COLOR_GREEN, ' ' .. tostring(player.materials.copper),
-            COLOR_DEEP_ORANGE, ' ' .. L('coal'), COLOR_GREEN, ' ' .. tostring(player.materials.coal)})
+            COLOR_DEEP_ORANGE, ' ' .. L('coal'), COLOR_GREEN, ' ' .. tostring(player.materials.coal),
+            (player.freezeCharges or 0) > 0 and COLOR_DEEP_ORANGE or COLOR_GREEN,
+            (player.freezeCharges or 0) > 0 and ('  ' .. L('hud_freeze') .. ' ' .. tostring(player.freezeCharges)) or ''})
         love.graphics.draw(hud2, 5, 16)
         local timeText = love.graphics.newText(zhFont, {COLOR_DEEP_ORANGE, L('time'), COLOR_ORANGE, tointeger(self.timer)})
         love.graphics.draw(timeText, 252, 2)
