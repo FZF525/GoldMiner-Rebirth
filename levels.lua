@@ -33,7 +33,7 @@ local levels = {
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 180, ['y'] = 107 }, },
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 294, ['y'] = 191 }, },
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 45, ['y'] = 219 }, },
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 42, ['y'] = 140 }, },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 42, ['y'] = 140 }, },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 165, ['y'] = 172 }, },
             { ['type'] = 'QuestionBag', ['pos'] = { ['x'] = 28, ['y'] = 75 }, },
             { ['type'] = 'QuestionBag', ['pos'] = { ['x'] = 227, ['y'] = 106 }, },
@@ -59,7 +59,7 @@ local levels = {
             { ['type'] = 'MiniGold', ['pos'] = { ['x'] = 213, ['y'] = 179} },
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 17, ['y'] = 98} },
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 278, ['y'] = 197} },
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 1, ['y'] = 168} },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 1, ['y'] = 168} },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 197, ['y'] = 193} },
             { ['type'] = 'QuestionBag', ['pos'] = { ['x'] = 97, ['y'] = 190} },
             { ['type'] = 'Diamond', ['pos'] = { ['x'] = 229, ['y'] = 154 } },
@@ -86,7 +86,7 @@ local levels = {
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 224, ['y'] = 146} },
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 277, ['y'] = 149} },
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 190, ['y'] = 169} },
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 8, ['y'] = 191} },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 8, ['y'] = 191} },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 268, ['y'] = 197} },
             { ['type'] = 'QuestionBag', ['pos'] = { ['x'] = 26, ['y'] = 91} },
         }
@@ -112,7 +112,7 @@ local levels = {
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 11, ['y'] = 93} },
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 224, ['y'] = 146} },
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 278, ['y'] = 197} },
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 16, ['y'] = 190} },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 16, ['y'] = 190} },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 81, ['y'] = 206} },
             { ['type'] = 'QuestionBag', ['pos'] = { ['x'] = 136, ['y'] = 184} },
         }
@@ -121,7 +121,7 @@ local levels = {
     ['L3_1'] = {
         ['type'] = 'LevelE',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 279, ['y'] = 151 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 279, ['y'] = 151 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 64, ['y'] = 149 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 136, ['y'] = 176 } },
             { ['type'] = 'QuestionBag', ['pos'] = { ['x'] = 207, ['y'] = 190 } },
@@ -144,7 +144,7 @@ local levels = {
     ['L3_2'] = {
         ['type'] = 'LevelA',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 299, ['y'] = 202 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 299, ['y'] = 202 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 177, ['y'] = 174 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 14, ['y'] = 195 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 79, ['y'] = 151 } },
@@ -170,7 +170,7 @@ local levels = {
     ['L3_3'] = {
         ['type'] = 'LevelB',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 292, ['y'] = 196 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 292, ['y'] = 196 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 196, ['y'] = 203 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 40, ['y'] = 198 } },
             { ['type'] = 'NormalRock', ['pos'] = { ['x'] = 65, ['y'] = 76 } },
@@ -195,7 +195,7 @@ local levels = {
     ['L4_1'] = {
         ['type'] = 'LevelA',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 179, ['y'] = 174 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 179, ['y'] = 174 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 254, ['y'] = 211 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 78, ['y'] = 173 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 4, ['y'] = 179 } },
@@ -224,7 +224,7 @@ local levels = {
         ['type'] = 'LevelB',
         ['entities'] = {
             { ['type'] = 'MoleWithDiamond', ['pos'] = { ['x'] = 128, ['y'] = 113 }, ['dir'] = 'Right', },
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 6, ['y'] = 156 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 6, ['y'] = 156 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 80, ['y'] = 211 } },
             { ['type'] = 'TNT', ['pos'] = { ['x'] = 47, ['y'] = 64 } },
             { ['type'] = 'QuestionBag', ['pos'] = { ['x'] = 263, ['y'] = 178 } },
@@ -248,7 +248,7 @@ local levels = {
     ['L4_3'] = {
         ['type'] = 'LevelC',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 122, ['y'] = 187 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 122, ['y'] = 187 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 286, ['y'] = 174 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 19, ['y'] = 208 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 214, ['y'] = 143 } },
@@ -275,7 +275,7 @@ local levels = {
     ['L5_1'] = {
         ['type'] = 'LevelB',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 12, ['y'] = 190 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 12, ['y'] = 190 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 179, ['y'] = 174 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 77, ['y'] = 173 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 297, ['y'] = 178 } },
@@ -305,7 +305,7 @@ local levels = {
     ['L5_2'] = {
         ['type'] = 'LevelC',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 131, ['y'] = 228 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 131, ['y'] = 228 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 43, ['y'] = 199 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 250, ['y'] = 193 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 137, ['y'] = 161 } },
@@ -330,7 +330,7 @@ local levels = {
     ['L5_3'] = {
         ['type'] = 'LevelD',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 180, ['y'] = 200 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 180, ['y'] = 200 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 34, ['y'] = 162 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 65, ['y'] = 228 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 243, ['y'] = 228 } },
@@ -361,7 +361,7 @@ local levels = {
     ['L6_1'] = {
         ['type'] = 'LevelC',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 147, ['y'] = 201 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 147, ['y'] = 201 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 73, ['y'] = 213 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 225, ['y'] = 213 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 255, ['y'] = 152 } },
@@ -394,7 +394,7 @@ local levels = {
         ['type'] = 'LevelD',
         ['entities'] = {
             { ['type'] = 'MoleWithDiamond', ['pos'] = { ['x'] = 287, ['y'] = 141 }, ['dir'] = 'Left', },
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 81, ['y'] = 188 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 81, ['y'] = 188 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 165, ['y'] = 172 } },
             { ['type'] = 'QuestionBag', ['pos'] = { ['x'] = 131, ['y'] = 129 } },
             { ['type'] = 'IOU', ['pos'] = { ['x'] = 38, ['y'] = 145 } },
@@ -420,7 +420,7 @@ local levels = {
     ['L6_3'] = {
         ['type'] = 'LevelE',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 8, ['y'] = 162 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 8, ['y'] = 162 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 135, ['y'] = 194 } },
             { ['type'] = 'QuestionBag', ['pos'] = { ['x'] = 227, ['y'] = 93 } },
             { ['type'] = 'NormalRock', ['pos'] = { ['x'] = 274, ['y'] = 102 } },
@@ -456,7 +456,7 @@ local levels = {
         ['entities'] = {
             { ['type'] = 'MoleWithDiamond', ['pos'] = { ['x'] = 114, ['y'] = 138 }, ['dir'] = 'Right', },
             { ['type'] = 'MoleWithDiamond', ['pos'] = { ['x'] = 272, ['y'] = 111 }, ['dir'] = 'Left', },
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 25, ['y'] = 227 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 25, ['y'] = 227 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 4, ['y'] = 162 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 245, ['y'] = 204 } },
             { ['type'] = 'TNT', ['pos'] = { ['x'] = -5, ['y'] = 64 } },
@@ -479,7 +479,7 @@ local levels = {
         ['type'] = 'LevelE',
         ['entities'] = {
             { ['type'] = 'MoleWithDiamond', ['pos'] = { ['x'] = 226, ['y'] = 149 }, ['dir'] = 'Left', },
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 36, ['y'] = 182 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 36, ['y'] = 182 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 141, ['y'] = 174 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 78, ['y'] = 127 } },
             { ['type'] = 'TNT', ['pos'] = { ['x'] = 169, ['y'] = 70 } },
@@ -506,7 +506,7 @@ local levels = {
     ['L7_3'] = {
         ['type'] = 'LevelA',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 168, ['y'] = 197 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 168, ['y'] = 197 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 238, ['y'] = 200 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 10, ['y'] = 190 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 86, ['y'] = 190 } },
@@ -564,7 +564,7 @@ local levels = {
     ['L8_2'] = {
         ['type'] = 'LevelA',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 172, ['y'] = 220 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 172, ['y'] = 220 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 298, ['y'] = 214 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 107, ['y'] = 166 } },
             { ['type'] = 'TNT', ['pos'] = { ['x'] = 49, ['y'] = 228 } },
@@ -629,7 +629,7 @@ local levels = {
     ['L9_1'] = {
         ['type'] = 'LevelA',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 293, ['y'] = 174 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 293, ['y'] = 174 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 149, ['y'] = 159 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 230, ['y'] = 227 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 58, ['y'] = 214 } },
@@ -656,7 +656,7 @@ local levels = {
     ['L9_2'] = {
         ['type'] = 'LevelB',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 252, ['y'] = 169 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 252, ['y'] = 169 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 115, ['y'] = 197 } },
             { ['type'] = 'TNT', ['pos'] = { ['x'] = 190, ['y'] = 181 } },
             { ['type'] = 'TNT', ['pos'] = { ['x'] = 102, ['y'] = 109 } },
@@ -686,7 +686,7 @@ local levels = {
     ['L9_3'] = {
         ['type'] = 'LevelC',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 257, ['y'] = 165 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 257, ['y'] = 165 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 103, ['y'] = 189 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 180, ['y'] = 205 } },
             { ['type'] = 'TNT', ['pos'] = { ['x'] = -2, ['y'] = 183 } },
@@ -776,7 +776,7 @@ local levels = {
     ['L10_3'] = {
         ['type'] = 'LevelD',
         ['entities'] = {
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 278, ['y'] = 177 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 278, ['y'] = 177 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = -1, ['y'] = 159 } },
             { ['type'] = 'TNT', ['pos'] = { ['x'] = 96, ['y'] = 115 } },
             { ['type'] = 'TNT', ['pos'] = { ['x'] = 234, ['y'] = 64 } },
@@ -802,7 +802,7 @@ local levels = {
             { ['type'] = 'Shopkeeper', ['pos'] = { ['x'] = 60, ['y'] = 120 } },
             { ['type'] = 'Shopkeeper', ['pos'] = { ['x'] = 250, ['y'] = 150 } },
             { ['type'] = 'Shopkeeper', ['pos'] = { ['x'] = 150, ['y'] = 205 } },
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 30, ['y'] = 95 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 30, ['y'] = 95 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 290, ['y'] = 110 } },
             { ['type'] = 'Diamond', ['pos'] = { ['x'] = 120, ['y'] = 100 } },
             { ['type'] = 'Diamond', ['pos'] = { ['x'] = 200, ['y'] = 175 } },
@@ -818,7 +818,7 @@ local levels = {
             { ['type'] = 'Shopkeeper', ['pos'] = { ['x'] = 40, ['y'] = 140 } },
             { ['type'] = 'Shopkeeper', ['pos'] = { ['x'] = 170, ['y'] = 95 } },
             { ['type'] = 'Shopkeeper', ['pos'] = { ['x'] = 280, ['y'] = 190 } },
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 90, ['y'] = 210 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 90, ['y'] = 210 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 230, ['y'] = 120 } },
             { ['type'] = 'Diamond', ['pos'] = { ['x'] = 150, ['y'] = 160 } },
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 20, ['y'] = 90 } },
@@ -833,7 +833,7 @@ local levels = {
         ['entities'] = {
             { ['type'] = 'Shopkeeper', ['pos'] = { ['x'] = 100, ['y'] = 150 } },
             { ['type'] = 'Shopkeeper', ['pos'] = { ['x'] = 210, ['y'] = 150 } },
-            { ['type'] = 'BigGold', ['pos'] = { ['x'] = 40, ['y'] = 100 } },
+            { ['type'] = 'NormalGoldPlus', ['pos'] = { ['x'] = 40, ['y'] = 100 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 280, ['y'] = 100 } },
             { ['type'] = 'BigGold', ['pos'] = { ['x'] = 160, ['y'] = 215 } },
             { ['type'] = 'Diamond', ['pos'] = { ['x'] = 60, ['y'] = 200 } },
