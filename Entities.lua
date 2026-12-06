@@ -265,6 +265,7 @@ function Player:reset()
     self.hasStableDynamite = false
     self.hasFlipLoss = false
     self.hasMidas = false
+    self.hasCrystalBone = false     -- 水晶骨是单关道具，必须每关清掉
     self.extraTime = 0
 end
 

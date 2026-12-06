@@ -384,6 +384,9 @@ local levels = {
             { ['type'] = 'Diamond', ['pos'] = { ['x'] = 300, ['y'] = 134 } },
             { ['type'] = 'Skull', ['pos'] = { ['x'] = 48, ['y'] = 125 } },
             { ['type'] = 'CopperMole', ['pos'] = { ['x'] = 6, ['y'] = 142 }, ['dir'] = 'Right', },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 268, ['y'] = 199 } },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 296, ['y'] = 108 } },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 103, ['y'] = 78 } },
         }
     },
 
@@ -443,6 +446,8 @@ local levels = {
             { ['type'] = 'Diamond', ['pos'] = { ['x'] = 30, ['y'] = 82 } },
             { ['type'] = 'MiniGold', ['pos'] = { ['x'] = 214, ['y'] = 189 } },
             { ['type'] = 'IronMole', ['pos'] = { ['x'] = 50, ['y'] = 118 }, ['dir'] = 'Right', },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 61, ['y'] = 177 } },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 198, ['y'] = 74 } },
         }
     },
 
@@ -464,6 +469,9 @@ local levels = {
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 240, ['y'] = 78 } },
             { ['type'] = 'NormalGold', ['pos'] = { ['x'] = 113, ['y'] = 64 } },
             { ['type'] = 'BigRock', ['pos'] = { ['x'] = 242, ['y'] = 148 } },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 106, ['y'] = 101 } },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 253, ['y'] = 96 } },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 115, ['y'] = 203 } },
         }
     },
 
@@ -490,6 +498,8 @@ local levels = {
             { ['type'] = 'MiniGold', ['pos'] = { ['x'] = 300, ['y'] = 64 } },
             { ['type'] = 'Skull', ['pos'] = { ['x'] = 197, ['y'] = 177 } },
             { ['type'] = 'IronMole', ['pos'] = { ['x'] = 43, ['y'] = 146 }, ['dir'] = 'Right', },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 218, ['y'] = 106 } },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 122, ['y'] = 130 } },
         }
     },
 
@@ -545,6 +555,9 @@ local levels = {
             { ['type'] = 'Diamond', ['pos'] = { ['x'] = -5, ['y'] = 126 } },
             { ['type'] = 'Skull', ['pos'] = { ['x'] = 297, ['y'] = 202 } },
             { ['type'] = 'BigRock', ['pos'] = { ['x'] = 29, ['y'] = 191 } },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 226, ['y'] = 147 } },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 125, ['y'] = 80 } },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 117, ['y'] = 187 } },
         }
     },
 
@@ -725,6 +738,8 @@ local levels = {
             { ['type'] = 'Diamond', ['pos'] = { ['x'] = 241, ['y'] = 180 } },
             { ['type'] = 'MiniGold', ['pos'] = { ['x'] = 77, ['y'] = 98 } },
             { ['type'] = 'BigRock', ['pos'] = { ['x'] = 143, ['y'] = 68 } },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 216, ['y'] = 180 } },
+            { ['type'] = 'Bone', ['pos'] = { ['x'] = 110, ['y'] = 220 } },
         }
     },
 

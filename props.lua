@@ -40,7 +40,7 @@ propsConfig = {
     ['CrystalBone'] = {
         ['descKey'] = 'desc_CrystalBone',
         effect = function(player) player.hasCrystalBone = true end,
-        getPrice = function(level) return math.random(200) + 650 + level * 20 end,
+        getPrice = function(level) return math.random(200) + 800 + level * 30 end,
     },
     ['GemPolish'] = {
         ['descKey'] = 'desc_GemPolish',
